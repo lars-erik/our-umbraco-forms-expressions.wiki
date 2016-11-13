@@ -21,5 +21,5 @@ Whenever the program changes, the referenced fields appear in the parameter list
 
 ## More
 
-- [UFX Syntax](UFX-Language)
+- [UFX language syntax](UFX-Language)
 - [Builtin functions](functions)
