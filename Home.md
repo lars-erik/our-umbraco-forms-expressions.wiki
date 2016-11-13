@@ -8,7 +8,7 @@ Installation is done from nuget.
 
 Add a workflow of the type "UFX Calculation" to your form.
 
-Enter assignments and calculations in the "program" setting using the [UFX syntax](docs).
+Enter assignments and calculations in the "program" setting using the [UFX syntax](UFX-Language).
 Assign values to fields.
 
 Click the "full screen" button to open the workbench.
@@ -21,5 +21,5 @@ Whenever the program changes, the referenced fields appear in the parameter list
 
 ## More
 
-- [UFX Syntax](docs)
+- [UFX Syntax](UFX-Language)
 - [Builtin functions](functions)
