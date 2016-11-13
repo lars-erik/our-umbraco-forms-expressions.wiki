@@ -1,5 +1,3 @@
-# UFX Language
-
 The UFX language has a basic expression syntax:
 
     <program>           ::= <statement> | <statement> <program>
