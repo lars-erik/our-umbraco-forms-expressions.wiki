@@ -2,28 +2,36 @@ The UFX language has a basic expression syntax:
 
     <program>           ::= <statement> | <statement> <program>
 
-    <statement>         ::= <assignment> | <expression> | <empty>
+    <statement>         ::= <assignment> | <expression> | <ifBlock> | <empty>
+
+    <ifBlock>           ::= "if" <expression> <program> "end" | "if" <expression> <program> "else" <program> "end"
 
     <assignment>        ::= <assignable> <equals> <expression>
     <expression>        ::= <term> | <unary expression> | <binary expression>
     <group expression>  ::= "(" <expression> ")"
 
     <assignable>        ::= <identifier> | <field value>
-    <term>              ::= <number> | <group expression> | <assignable>
+    <term>              ::= <number> | <group expression> | <assignable> | <boolean>
     <unary expression>  ::= <unary operator> <term>
     <binary expression> ::= <expression> <binary operator> <expression>
 
     <function call>     ::= <function name> "(" <argument list> ")"
     <argument list>     ::= <expression> | <expression> "," <argument list>
-    <function name>     ::= "power" | "round"
+    <function name>     ::= "power" | "round" |
+                            "ceiling" | "floor" |
+                            "ifblank"
 
+    <assign>            ::= "="
     <unary operator>    ::= "+" | "-"
-    <binary operator>   ::= "+" | "-" | "*" | "/"
-    <equals>            ::= "="
+    <binary operator>   ::= "+" | "-" | "*" | "/" | <equality>
+    <equality>          ::= "equals" | "=="
 
     <field value>       ::= "[" <field name> "]"
     <field name>        ::= # name of field, incl. spaces
     <identifier>        ::= # one word identifier, variable
+    <string>            ::= '"' {text} '"' | "'" {text} "'"
+    <number>            ::= 0-9*
+    <boolean>           ::= true | false
 
 ## Details
 
@@ -47,6 +55,20 @@ A statement is either an assignment or an expression. Expressions on their own a
 **Example**
 
     x = 5
+
+### If block
+
+    <ifBlock>           ::= "if" <expression> <program> "end" | "if" <expression> <program> "else" <program> "end"
+
+Allows for conditional execution of statements.
+
+**Example**
+
+    if x == 5
+       y = 2
+    else
+       y = 3
+    end
 
 ### Assignment
 
@@ -92,7 +114,7 @@ An assignable is either a variable or a field value.
     
 ### Term
 
-    <term>              ::= <number> | <group expression> | <assignable>
+    <term>              ::= <number> | <group expression> | <assignable> | <boolean>
 
 A term is either a number, a group expression or an assignable.
 
